@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шеринг — аренда вещей у соседей</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="#" aria-label="Шеринг — на главную">
+        <span class="logo__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="logo__text">шеринг</span>
+      </a>
+
+      <div class="search">
+        <select class="search__category" id="searchCategory" aria-label="Категория поиска"></select>
+        <input class="search__input" id="searchInput" type="search"
+               placeholder="Что нужно арендовать? Например, перфоратор" autocomplete="off">
+        <button class="search__button" id="searchButton" type="button">Найти</button>
+      </div>
+
+      <select class="header__building" id="buildingSelect" aria-label="ЖК или общежитие">
+        <option value="ЖК «Солнечный»">ЖК «Солнечный»</option>
+        <option value="ЖК «Речной»">ЖК «Речной»</option>
+        <option value="Общежитие №3">Общежитие №3</option>
+        <option value="all">Все ЖК (демо)</option>
+      </select>
+
+      <button class="btn btn--ghost" id="loginButton" type="button">Войти</button>
+      <button class="btn btn--primary" id="addItemButton" type="button">Разместить объявление</button>
+    </div>
+
+    <nav class="categories" id="categoryChips" aria-label="Категории"></nav>
+  </header>
+
+  <main class="layout">
+    <aside class="filters" aria-label="Фильтры">
+      <div class="filters__title">Фильтры</div>
+
+      <label class="filter">
+        <span class="filter__label">Сортировка</span>
+        <select id="sortSelect" class="filter__control">
+          <option value="distance">Сначала ближайшие</option>
+          <option value="price_asc">Сначала дешевле</option>
+          <option value="price_desc">Сначала дороже</option>
+        </select>
+      </label>
+
+      <label class="filter filter--checkbox">
+        <input type="checkbox" id="onlyLockerCheckbox">
+        <span>Только со смарт-локером</span>
+      </label>
+
+      <div class="filters__note">
+        <b>Демо-режим.</b> Дата в системе — 08.12.2026. Деньги хранятся в копейках,
+        даты — в ISO 8601 (UTC). Ошибки — в едином формате с машинным кодом и traceId.
+      </div>
+    </aside>
+
+    <section class="catalog" aria-label="Каталог вещей">
+      <div class="catalog__head">
+        <h1>Аренда вещей у соседей</h1>
+        <p class="catalog__meta" id="catalogMeta"></p>
+      </div>
+      <div class="grid" id="catalogGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="itemModal" hidden>
+    <div class="modal__overlay" data-close></div>
+
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" type="button" data-close aria-label="Закрыть">×</button>
+
+      <div class="modal__gallery" id="modalGallery"></div>
+
+      <div class="modal__content">
+        <div class="modal__badges">
+          <span class="badge badge--green">Безопасная сделка</span>
+          <span class="badge badge--gray">Фотофиксация</span>
+        </div>
+
+        <h2 class="modal__title" id="modalTitle"></h2>
+        <div class="modal__price" id="modalPrice"></div>
+        <p class="modal__desc" id="modalDesc"></p>
+
+        <div class="owner" id="modalOwner"></div>
+
+        <div class="fixation">
+          <div class="fixation__title">Фото- и видеофиксация состояния</div>
+          <ul class="fixation__list">
+            <li>При передаче: 3 фото + видео в приложении</li>
+            <li>При возврате: 3 фото + видео в приложении</li>
+            <li>Спорные ситуации решаются по снимкам и рейтингу</li>
+          </ul>
+        </div>
+
+        <div class="booking">
+          <div class="booking__dates">
+            <label class="field">
+              <span class="field__label">Дата начала</span>
+              <input class="field__input" type="date" id="dateFrom">
+            </label>
+            <label class="field">
+              <span class="field__label">Дата окончания</span>
+              <input class="field__input" type="date" id="dateTo">
+            </label>
+          </div>
+
+          <div class="booking__summary" id="bookingSummary"></div>
+
+          <button class="btn btn--primary btn--wide" id="bookButton" type="button">Забронировать</button>
+          <button class="btn btn--ghost btn--wide btn--small-text" id="concurrentButton" type="button">
+            Граничный сценарий: два одновременных запроса
+          </button>
+
+          <div class="booking__result" id="bookingResult" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="js/js.js"></script>
+</body>
+</html>
